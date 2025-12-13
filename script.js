@@ -1,18 +1,19 @@
-const heartContainer = document.querySelector(".falling-hearts");
+const container = document.querySelector(".falling-hearts");
 
-function createFallingHeart() {
+function createHeart() {
   const heart = document.createElement("div");
-  heart.classList.add("heart-fall");
-  heart.textContent = "❤️";
+  heart.className = "heart";
+  heart.innerText = Math.random() > 0.5 ? "❤️" : "🥰";
 
   heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+  heart.style.fontSize = Math.random() * 15 + 15 + "px";
+  heart.style.animationDuration = Math.random() * 3 + 4 + "s";
 
-  heartContainer.appendChild(heart);
+  container.appendChild(heart);
 
   setTimeout(() => {
     heart.remove();
-  }, 8000);
+  }, 7000);
 }
 
-setInterval(createFallingHeart, 200);
+setInterval(createHeart, 300);
